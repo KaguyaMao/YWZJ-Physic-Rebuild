@@ -1,0 +1,82 @@
+{
+  "format_version": 1,
+  "render": {
+    "hdr": false,
+    "blend_color_space": "linear"
+  },
+  "materials": {
+    "turbine_haze_8f": {
+      "fragment_shader": "lumenfx:core/effect",
+      "textures": {
+        "Sampler0": "ywzj_physic_rebuild:textures/vfx/pixel_smoke_8f.png"
+      },
+      "blend": "alpha",
+      "depth_test": true,
+      "depth_write": false,
+      "cull": false,
+      "parameters": [1.0, 0.0, 0.0, 0.0],
+      "render": {
+        "hdr": false
+      }
+    }
+  },
+  "emitters": [
+    {
+      "name": "turbine_rear_haze",
+      "renderer": "sprite",
+      "material": "turbine_haze_8f",
+      "local_space": false,
+      "duration": 1.1,
+      "loop": false,
+      "max_particles": 3,
+      "sort_order": -1,
+      "atlas_columns": 8,
+      "atlas_rows": 1,
+      "atlas_frame": {
+        "pre_wrap": "clamp",
+        "post_wrap": "clamp",
+        "keys": [
+          { "time": 0.0, "value": 1.0, "interpolation": "linear" },
+          { "time": 1.0, "value": 7.0, "interpolation": "linear" }
+        ]
+      },
+      "bursts": [
+        { "time": 0.0, "min": 1, "max": 2, "cycles": 1, "interval": 0.0, "probability": 1.0 }
+      ],
+      "lifetime": { "min": 0.55, "max": 0.92 },
+      "width": { "min": 0.46, "max": 0.72 },
+      "height": { "min": 0.38, "max": 0.58 },
+      "shape": {
+        "type": "cone",
+        "size": [0.35, 0.14, 0.14],
+        "angle": 20.0
+      },
+      "start_speed": { "min": 5.5, "max": 8.5 },
+      "drag": 2.9,
+      "acceleration": [0.0, 1.8, 0.0],
+      "size_over_life": {
+        "pre_wrap": "clamp",
+        "post_wrap": "clamp",
+        "keys": [
+          { "time": 0.0, "value": 0.65, "interpolation": "linear" },
+          { "time": 1.0, "value": 1.85, "interpolation": "linear" }
+        ]
+      },
+      "color": [
+        0.78,
+        0.84,
+        0.90,
+        {
+          "pre_wrap": "clamp",
+          "post_wrap": "clamp",
+          "keys": [
+            { "time": 0.0, "value": 0.0, "interpolation": "linear" },
+            { "time": 0.14, "value": 0.24, "interpolation": "linear" },
+            { "time": 0.65, "value": 0.11, "interpolation": "linear" },
+            { "time": 1.0, "value": 0.0, "interpolation": "linear" }
+          ]
+        }
+      ]
+    }
+  ]
+}

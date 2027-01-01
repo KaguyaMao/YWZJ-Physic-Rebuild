@@ -1,0 +1,188 @@
+buildscript {
+    repositories {
+        maven { url = 'https://repo.spongepowered.org/repository/maven-public/' }
+        mavenCentral()
+    }
+    dependencies {
+        classpath 'org.spongepowered:mixingradle:0.7-SNAPSHOT'
+    }
+}
+
+plugins {
+    id 'eclipse'
+    id 'idea'
+    id 'maven-publish'
+    id 'net.minecraftforge.gradle' version '[6.0.16,6.2)'
+}
+
+apply plugin: 'org.spongepowered.mixin'
+
+group = mod_group_id
+version = mod_version
+
+base {
+    archivesName = mod_id
+}
+
+java {
+    toolchain.languageVersion = JavaLanguageVersion.of(17)
+}
+
+jarJar.enable()
+
+sourceSets {
+    ywzjApiStub {
+        java.srcDir 'src/ywzjApiStub/java'
+    }
+    main {
+        compileClasspath += sourceSets.ywzjApiStub.output
+    }
+    test {
+        compileClasspath += sourceSets.ywzjApiStub.output
+        runtimeClasspath += sourceSets.ywzjApiStub.output
+    }
+}
+
+minecraft {
+    mappings channel: mapping_channel, version: mapping_version
+    enableIdeaPrepareRuns = true
+    copyIdeResources = true
+
+    runs {
+        configureEach {
+            workingDirectory project.file('run')
+            property 'forge.logging.markers', 'REGISTRIES'
+            property 'forge.logging.console.level', 'info'
+            property 'mixin.env.remapRefMap', 'true'
+            property 'mixin.env.refMapRemappingFile', "${buildDir}/createSrgToMcp/output.srg"
+            mods {
+                "${mod_id}" {
+                    source sourceSets.main
+                }
+            }
+        }
+        client {}
+        server { args '--nogui' }
+    }
+}
+
+mixin {
+    add sourceSets.main, "${mod_id}.refmap.json"
+    config "${mod_id}.mixins.json"
+}
+
+repositories {
+    mavenLocal()
+    mavenCentral()
+    maven { name = 'KotlinForForge'; url = 'https://thedarkcolour.github.io/KotlinForForge/' }
+    flatDir { dirs 'libs' }
+}
+
+configurations {
+    ywzjApiStubCompileClasspath.extendsFrom compileClasspath
+}
+
+dependencies {
+    minecraft "net.minecraftforge:forge:${minecraft_version}-${forge_version}"
+    implementation "thedarkcolour:kotlinforforge:${kotlinforforge_version}"
+
+    // 编译期依赖本地发布的 Rapier 版 SparkCore，同时通过 Forge Jar-in-Jar 直接内嵌进分发 JAR
+    implementation "cn.solarmoon:spark_core:${spark_core_version}"
+    jarJar("cn.solarmoon:spark_core:[${spark_core_version},)") {
+        jarJar.pin(it, spark_core_version)
+        transitive = false
+    }
+
+    // 正式接入 BallisticsFramework 1.20.1-forge（外弹道积分 + 终点穿深协议）
+    implementation fg.deobf("io.github.sweetzonzi:ballistics_framework-1.20.1-forge:1.0.0.alpha.17")
+
+    // 编译期软依赖本地 LumenFX 0.4.7（运行期通过 ModList 软桥接，未安装时自动优雅降级至原生粒子）
+    compileOnly "com.kltyton.lumenfx:lumenfx-forge-1.20.1:0.4.7"
+
+    // Optional client integration. Keep both external mods out of the published jar.
+    def padLibs = providers.gradleProperty('controllerLibs').getOrElse(
+            new File(System.getProperty('user.home'), '.local/share/esvehicle-test/mods').path)
+    compileOnly files("${padLibs}/controllable-forge-1.20.1-0.21.9.jar",
+                      "${padLibs}/framework-forge-1.20.1-0.8.0.jar")
+    annotationProcessor 'org.spongepowered:mixin:0.8.5:processor'
+    testImplementation 'org.junit.jupiter:junit-jupiter-api:5.10.2'
+    testRuntimeOnly 'org.junit.jupiter:junit-jupiter-engine:5.10.2'
+}
+
+tasks.named('processResources', ProcessResources).configure {
+    def props = [
+            minecraft_version      : minecraft_version,
+            minecraft_version_range: minecraft_version_range,
+            forge_version          : forge_version,
+            forge_version_range    : forge_version_range,
+            loader_version_range   : loader_version_range,
+            mod_id                 : mod_id,
+            mod_name               : mod_name,
+            mod_license            : mod_license,
+            mod_version            : mod_version,
+            mod_authors            : mod_authors,
+            mod_description        : mod_description
+    ]
+    inputs.properties props
+    filesMatching(['META-INF/mods.toml', 'pack.mcmeta']) { expand props }
+}
+
+tasks.named('jar', Jar).configure {
+    archiveClassifier.set('slim')
+    manifest {
+        attributes([
+                'Specification-Title'   : mod_id,
+                'Specification-Vendor'  : mod_authors,
+                'Specification-Version' : '1',
+                'Implementation-Title'  : project.name,
+                'Implementation-Version': project.jar.archiveVersion,
+                'MixinConfigs'          : "${mod_id}.mixins.json"
+        ])
+    }
+    finalizedBy 'reobfJar'
+}
+
+tasks.named('jarJar').configure {
+    archiveClassifier.set('')
+    manifest {
+        attributes([
+                'Specification-Title'   : mod_id,
+                'Specification-Vendor'  : mod_authors,
+                'Specification-Version' : '1',
+                'Implementation-Title'  : project.name,
+                'Implementation-Version': project.jar.archiveVersion,
+                'MixinConfigs'          : "${mod_id}.mixins.json"
+        ])
+    }
+    finalizedBy 'reobfJarJar'
+}
+
+tasks.named('assemble').configure {
+    dependsOn tasks.named('jarJar')
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
+
+test {
+    useJUnitPlatform()
+    // 单元测试运行在 MCP 映射下，优先加载同级 SparkCore 的未混淆构建输出以避免 SRG 字段名冲突（不影响任何生产打包）
+    def sparkDevDirs = [
+            file('../SparkCore/build/classes/kotlin/main'),
+            file('../SparkCore/build/classes/java/main'),
+            file('../SparkCore/build/resources/main')
+    ].findAll { it.exists() }
+    if (!sparkDevDirs.isEmpty()) {
+        classpath = files(sparkDevDirs) + classpath
+    }
+}
+
+publishing {
+    publications {
+        mavenJava(MavenPublication) {
+            from components.java
+            artifactId = mod_id
+        }
+    }
+}

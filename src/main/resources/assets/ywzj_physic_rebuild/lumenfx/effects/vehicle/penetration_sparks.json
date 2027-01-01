@@ -1,0 +1,375 @@
+{
+  "format_version": 1,
+  "render": {
+    "hdr": false,
+    "blend_color_space": "linear"
+  },
+  "materials": {
+    "flash_4f_add": {
+      "fragment_shader": "lumenfx:core/effect",
+      "textures": {
+        "Sampler0": "ywzj_physic_rebuild:textures/vfx/pixel_impact_flash_4f.png"
+      },
+      "blend": "additive",
+      "depth_test": true,
+      "depth_write": false,
+      "cull": false,
+      "parameters": [1.0, 0.0, 0.0, 0.0],
+      "render": { "hdr": false }
+    },
+    "fireball_8f_add": {
+      "fragment_shader": "lumenfx:core/effect",
+      "textures": {
+        "Sampler0": "ywzj_physic_rebuild:textures/vfx/pixel_impact_smoke_8f.png"
+      },
+      "blend": "additive",
+      "depth_test": true,
+      "depth_write": false,
+      "cull": false,
+      "parameters": [1.0, 0.0, 0.0, 0.0],
+      "render": { "hdr": false }
+    },
+    "spark_add": {
+      "fragment_shader": "lumenfx:core/effect",
+      "textures": {
+        "Sampler0": "ywzj_physic_rebuild:textures/vfx/pixel_impact_spark.png"
+      },
+      "blend": "additive",
+      "depth_test": true,
+      "depth_write": false,
+      "cull": false,
+      "parameters": [1.0, 0.0, 0.0, 0.0],
+      "render": { "hdr": false }
+    },
+    "soot_smoke_8f": {
+      "fragment_shader": "lumenfx:core/effect",
+      "textures": {
+        "Sampler0": "ywzj_physic_rebuild:textures/vfx/pixel_impact_smoke_8f.png"
+      },
+      "blend": "alpha",
+      "depth_test": true,
+      "depth_write": false,
+      "cull": false,
+      "parameters": [1.0, 0.0, 0.0, 0.0],
+      "render": { "hdr": false }
+    }
+  },
+  "emitters": [
+    {
+      "name": "pen_core_flash",
+      "renderer": "sprite",
+      "material": "flash_4f_add",
+      "local_space": false,
+      "duration": 0.18,
+      "loop": false,
+      "max_particles": 2,
+      "sort_order": 5,
+      "atlas_columns": 4,
+      "atlas_rows": 1,
+      "atlas_frame": {
+        "pre_wrap": "clamp",
+        "post_wrap": "clamp",
+        "keys": [
+          { "time": 0.0, "value": 0.0, "interpolation": "linear" },
+          { "time": 0.35, "value": 1.0, "interpolation": "linear" },
+          { "time": 1.0, "value": 3.0, "interpolation": "linear" }
+        ]
+      },
+      "bursts": [
+        { "time": 0.0, "min": 2, "max": 2, "cycles": 1, "interval": 0.0, "probability": 1.0 }
+      ],
+      "lifetime": { "min": 0.11, "max": 0.16 },
+      "width": 2.75,
+      "height": 2.75,
+      "rotation": { "min": -0.8, "max": 0.8 },
+      "size_over_life": {
+        "pre_wrap": "clamp",
+        "post_wrap": "clamp",
+        "keys": [
+          { "time": 0.0, "value": 0.65, "interpolation": "linear" },
+          { "time": 0.28, "value": 1.25, "interpolation": "linear" },
+          { "time": 1.0, "value": 0.45, "interpolation": "linear" }
+        ]
+      },
+      "color": [
+        1.0,
+        {
+          "pre_wrap": "clamp",
+          "post_wrap": "clamp",
+          "keys": [
+            { "time": 0.0, "value": 0.94, "interpolation": "linear" },
+            { "time": 0.55, "value": 0.64, "interpolation": "linear" },
+            { "time": 1.0, "value": 0.25, "interpolation": "linear" }
+          ]
+        },
+        {
+          "pre_wrap": "clamp",
+          "post_wrap": "clamp",
+          "keys": [
+            { "time": 0.0, "value": 0.72, "interpolation": "linear" },
+            { "time": 0.45, "value": 0.18, "interpolation": "linear" },
+            { "time": 1.0, "value": 0.04, "interpolation": "linear" }
+          ]
+        },
+        {
+          "pre_wrap": "clamp",
+          "post_wrap": "clamp",
+          "keys": [
+            { "time": 0.0, "value": 1.0, "interpolation": "linear" },
+            { "time": 0.55, "value": 0.88, "interpolation": "linear" },
+            { "time": 1.0, "value": 0.0, "interpolation": "linear" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "pen_fireball_core",
+      "renderer": "sprite",
+      "material": "fireball_8f_add",
+      "local_space": false,
+      "duration": 0.42,
+      "loop": false,
+      "max_particles": 7,
+      "sort_order": 4,
+      "atlas_columns": 8,
+      "atlas_rows": 1,
+      "atlas_frame": {
+        "pre_wrap": "clamp",
+        "post_wrap": "clamp",
+        "keys": [
+          { "time": 0.0, "value": 0.0, "interpolation": "linear" },
+          { "time": 1.0, "value": 6.0, "interpolation": "linear" }
+        ]
+      },
+      "bursts": [
+        { "time": 0.0, "min": 5, "max": 7, "cycles": 1, "interval": 0.0, "probability": 1.0 }
+      ],
+      "lifetime": { "min": 0.22, "max": 0.36 },
+      "width": { "min": 1.15, "max": 1.65 },
+      "height": { "min": 1.15, "max": 1.65 },
+      "rotation": { "min": -3.14, "max": 3.14 },
+      "angular_velocity": { "min": -2.4, "max": 2.4 },
+      "shape": { "type": "cone", "size": [0.22, 0.22, 0.22], "angle": 34.0 },
+      "start_speed": { "min": 3.2, "max": 7.4 },
+      "drag": 4.2,
+      "acceleration": [0.0, 1.8, 0.0],
+      "size_over_life": {
+        "pre_wrap": "clamp",
+        "post_wrap": "clamp",
+        "keys": [
+          { "time": 0.0, "value": 0.55, "interpolation": "linear" },
+          { "time": 0.35, "value": 1.35, "interpolation": "linear" },
+          { "time": 1.0, "value": 1.65, "interpolation": "linear" }
+        ]
+      },
+      "color": [
+        1.0,
+        {
+          "pre_wrap": "clamp",
+          "post_wrap": "clamp",
+          "keys": [
+            { "time": 0.0, "value": 0.88, "interpolation": "linear" },
+            { "time": 0.38, "value": 0.46, "interpolation": "linear" },
+            { "time": 1.0, "value": 0.12, "interpolation": "linear" }
+          ]
+        },
+        {
+          "pre_wrap": "clamp",
+          "post_wrap": "clamp",
+          "keys": [
+            { "time": 0.0, "value": 0.48, "interpolation": "linear" },
+            { "time": 0.30, "value": 0.10, "interpolation": "linear" },
+            { "time": 1.0, "value": 0.02, "interpolation": "linear" }
+          ]
+        },
+        {
+          "pre_wrap": "clamp",
+          "post_wrap": "clamp",
+          "keys": [
+            { "time": 0.0, "value": 0.96, "interpolation": "linear" },
+            { "time": 0.48, "value": 0.72, "interpolation": "linear" },
+            { "time": 1.0, "value": 0.0, "interpolation": "linear" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "pen_molten_jet_sparks",
+      "renderer": "sprite",
+      "material": "spark_add",
+      "local_space": false,
+      "duration": 0.92,
+      "loop": false,
+      "max_particles": 40,
+      "sort_order": 3,
+      "bursts": [
+        { "time": 0.0, "min": 32, "max": 40, "cycles": 1, "interval": 0.0, "probability": 1.0 }
+      ],
+      "lifetime": { "min": 0.34, "max": 0.82 },
+      "width": { "min": 0.15, "max": 0.27 },
+      "height": { "min": 0.22, "max": 0.38 },
+      "shape": { "type": "cone", "size": [0.18, 0.18, 0.18], "angle": 25.0 },
+      "start_speed": { "min": 14.0, "max": 30.0 },
+      "drag": 1.85,
+      "acceleration": [0.0, -19.5, 0.0],
+      "color": [
+        1.0,
+        {
+          "pre_wrap": "clamp",
+          "post_wrap": "clamp",
+          "keys": [
+            { "time": 0.0, "value": 0.92, "interpolation": "linear" },
+            { "time": 0.35, "value": 0.48, "interpolation": "linear" },
+            { "time": 1.0, "value": 0.12, "interpolation": "linear" }
+          ]
+        },
+        {
+          "pre_wrap": "clamp",
+          "post_wrap": "clamp",
+          "keys": [
+            { "time": 0.0, "value": 0.62, "interpolation": "linear" },
+            { "time": 0.28, "value": 0.12, "interpolation": "linear" },
+            { "time": 1.0, "value": 0.02, "interpolation": "linear" }
+          ]
+        },
+        {
+          "pre_wrap": "clamp",
+          "post_wrap": "clamp",
+          "keys": [
+            { "time": 0.0, "value": 1.0, "interpolation": "linear" },
+            { "time": 0.72, "value": 0.86, "interpolation": "linear" },
+            { "time": 1.0, "value": 0.0, "interpolation": "linear" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "pen_hot_embers",
+      "renderer": "sprite",
+      "material": "spark_add",
+      "local_space": false,
+      "duration": 1.15,
+      "loop": false,
+      "max_particles": 16,
+      "sort_order": 3,
+      "bursts": [
+        { "time": 0.02, "min": 12, "max": 16, "cycles": 1, "interval": 0.0, "probability": 1.0 }
+      ],
+      "lifetime": { "min": 0.55, "max": 1.05 },
+      "width": { "min": 0.16, "max": 0.26 },
+      "height": { "min": 0.16, "max": 0.26 },
+      "shape": { "type": "cone", "size": [0.24, 0.24, 0.24], "angle": 44.0 },
+      "start_speed": { "min": 5.5, "max": 12.5 },
+      "drag": 1.35,
+      "acceleration": [0.0, -16.5, 0.0],
+      "color": [
+        1.0,
+        {
+          "pre_wrap": "clamp",
+          "post_wrap": "clamp",
+          "keys": [
+            { "time": 0.0, "value": 0.68, "interpolation": "linear" },
+            { "time": 0.55, "value": 0.28, "interpolation": "linear" },
+            { "time": 1.0, "value": 0.08, "interpolation": "linear" }
+          ]
+        },
+        0.05,
+        {
+          "pre_wrap": "clamp",
+          "post_wrap": "clamp",
+          "keys": [
+            { "time": 0.0, "value": 1.0, "interpolation": "linear" },
+            { "time": 0.75, "value": 0.76, "interpolation": "linear" },
+            { "time": 1.0, "value": 0.0, "interpolation": "linear" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "pen_vent_soot_plume",
+      "renderer": "sprite",
+      "material": "soot_smoke_8f",
+      "local_space": false,
+      "duration": 3.5,
+      "loop": false,
+      "max_particles": 15,
+      "sort_order": 0,
+      "atlas_columns": 8,
+      "atlas_rows": 1,
+      "atlas_frame": {
+        "pre_wrap": "clamp",
+        "post_wrap": "clamp",
+        "keys": [
+          { "time": 0.0, "value": 0.0, "interpolation": "linear" },
+          { "time": 1.0, "value": 7.0, "interpolation": "linear" }
+        ]
+      },
+      "bursts": [
+        { "time": 0.02, "min": 12, "max": 15, "cycles": 1, "interval": 0.0, "probability": 1.0 }
+      ],
+      "lifetime": { "min": 1.9, "max": 3.3 },
+      "width": { "min": 1.05, "max": 1.55 },
+      "height": { "min": 1.05, "max": 1.55 },
+      "rotation": { "min": -3.14, "max": 3.14 },
+      "angular_velocity": { "min": -1.2, "max": 1.2 },
+      "shape": { "type": "cone", "size": [0.32, 0.32, 0.32], "angle": 34.0 },
+      "start_speed": { "min": 3.8, "max": 8.6 },
+      "drag": 2.35,
+      "acceleration": [0.0, 1.55, 0.0],
+      "noise": {
+        "mode": "displacement",
+        "strength": [0.42, 0.28, 0.42],
+        "frequency": 0.44,
+        "scroll": [0.35, 0.25, 0.30]
+      },
+      "size_over_life": {
+        "pre_wrap": "clamp",
+        "post_wrap": "clamp",
+        "keys": [
+          { "time": 0.0, "value": 0.65, "interpolation": "linear" },
+          { "time": 0.30, "value": 1.55, "interpolation": "linear" },
+          { "time": 1.0, "value": 2.45, "interpolation": "linear" }
+        ]
+      },
+      "color": [
+        {
+          "pre_wrap": "clamp",
+          "post_wrap": "clamp",
+          "keys": [
+            { "time": 0.0, "value": 0.48, "interpolation": "linear" },
+            { "time": 0.09, "value": 0.14, "interpolation": "linear" },
+            { "time": 1.0, "value": 0.20, "interpolation": "linear" }
+          ]
+        },
+        {
+          "pre_wrap": "clamp",
+          "post_wrap": "clamp",
+          "keys": [
+            { "time": 0.0, "value": 0.24, "interpolation": "linear" },
+            { "time": 0.09, "value": 0.12, "interpolation": "linear" },
+            { "time": 1.0, "value": 0.19, "interpolation": "linear" }
+          ]
+        },
+        {
+          "pre_wrap": "clamp",
+          "post_wrap": "clamp",
+          "keys": [
+            { "time": 0.0, "value": 0.11, "interpolation": "linear" },
+            { "time": 0.09, "value": 0.11, "interpolation": "linear" },
+            { "time": 1.0, "value": 0.18, "interpolation": "linear" }
+          ]
+        },
+        {
+          "pre_wrap": "clamp",
+          "post_wrap": "clamp",
+          "keys": [
+            { "time": 0.0, "value": 0.0, "interpolation": "linear" },
+            { "time": 0.07, "value": 0.92, "interpolation": "linear" },
+            { "time": 0.65, "value": 0.72, "interpolation": "linear" },
+            { "time": 1.0, "value": 0.0, "interpolation": "linear" }
+          ]
+        }
+      ]
+    }
+  ]
+}

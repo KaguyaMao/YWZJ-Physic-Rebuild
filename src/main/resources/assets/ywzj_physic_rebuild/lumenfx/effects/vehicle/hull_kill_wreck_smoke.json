@@ -1,0 +1,405 @@
+{
+  "format_version": 1,
+  "render": {
+    "hdr": false,
+    "blend_color_space": "linear"
+  },
+  "materials": {
+    "smoke_8f": {
+      "fragment_shader": "lumenfx:core/effect",
+      "textures": {
+        "Sampler0": "ywzj_physic_rebuild:textures/vfx/pixel_smoke_8f.png"
+      },
+      "blend": "alpha",
+      "depth_test": true,
+      "depth_write": false,
+      "cull": false,
+      "parameters": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "render": {
+        "hdr": false
+      }
+    },
+    "flame_add": {
+      "fragment_shader": "lumenfx:core/effect",
+      "textures": {
+        "Sampler0": "ywzj_physic_rebuild:textures/vfx/pixel_fire_4f.png"
+      },
+      "blend": "additive",
+      "depth_test": true,
+      "depth_write": false,
+      "cull": false,
+      "parameters": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "render": {
+        "hdr": false
+      }
+    },
+    "spark_add": {
+      "fragment_shader": "lumenfx:core/effect",
+      "textures": {
+        "Sampler0": "ywzj_physic_rebuild:textures/vfx/pixel_spark.png"
+      },
+      "blend": "additive",
+      "depth_test": true,
+      "depth_write": false,
+      "cull": false,
+      "parameters": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "render": {
+        "hdr": false
+      }
+    }
+  },
+  "emitters": [
+    {
+      "name": "wreck_tall_smoke_column",
+      "renderer": "sprite",
+      "material": "smoke_8f",
+      "local_space": false,
+      "duration": 5.0,
+      "loop": true,
+      "max_particles": 18,
+      "sort_order": -1,
+      "atlas_columns": 8,
+      "atlas_rows": 1,
+      "atlas_frame": {
+        "pre_wrap": "clamp",
+        "post_wrap": "clamp",
+        "keys": [
+          {
+            "time": 0.0,
+            "value": 0.0,
+            "interpolation": "linear"
+          },
+          {
+            "time": 1.0,
+            "value": 7.0,
+            "interpolation": "linear"
+          }
+        ]
+      },
+      "emission_rate": 5.5,
+      "lifetime": {
+        "min": 2.8,
+        "max": 4.0
+      },
+      "width": {
+        "min": 1.25,
+        "max": 1.65
+      },
+      "height": {
+        "min": 1.25,
+        "max": 1.65
+      },
+      "shape": {
+        "type": "circle",
+        "size": [
+          0.85,
+          0.2,
+          0.85
+        ]
+      },
+      "start_speed": {
+        "min": 2.0,
+        "max": 3.4
+      },
+      "drag": 0.35,
+      "acceleration": [
+        0.22,
+        0.85,
+        0.15
+      ],
+      "size_over_life": {
+        "pre_wrap": "clamp",
+        "post_wrap": "clamp",
+        "keys": [
+          {
+            "time": 0.0,
+            "value": 0.72,
+            "interpolation": "linear"
+          },
+          {
+            "time": 0.4,
+            "value": 1.45,
+            "interpolation": "linear"
+          },
+          {
+            "time": 1.0,
+            "value": 2.15,
+            "interpolation": "linear"
+          }
+        ]
+      },
+      "color": [
+        {
+          "pre_wrap": "clamp",
+          "post_wrap": "clamp",
+          "keys": [
+            {
+              "time": 0.0,
+              "value": 0.2,
+              "interpolation": "linear"
+            },
+            {
+              "time": 0.45,
+              "value": 0.11,
+              "interpolation": "linear"
+            },
+            {
+              "time": 1.0,
+              "value": 0.26,
+              "interpolation": "linear"
+            }
+          ]
+        },
+        {
+          "pre_wrap": "clamp",
+          "post_wrap": "clamp",
+          "keys": [
+            {
+              "time": 0.0,
+              "value": 0.18,
+              "interpolation": "linear"
+            },
+            {
+              "time": 0.45,
+              "value": 0.1,
+              "interpolation": "linear"
+            },
+            {
+              "time": 1.0,
+              "value": 0.25,
+              "interpolation": "linear"
+            }
+          ]
+        },
+        {
+          "pre_wrap": "clamp",
+          "post_wrap": "clamp",
+          "keys": [
+            {
+              "time": 0.0,
+              "value": 0.17,
+              "interpolation": "linear"
+            },
+            {
+              "time": 0.45,
+              "value": 0.1,
+              "interpolation": "linear"
+            },
+            {
+              "time": 1.0,
+              "value": 0.24,
+              "interpolation": "linear"
+            }
+          ]
+        },
+        {
+          "pre_wrap": "clamp",
+          "post_wrap": "clamp",
+          "keys": [
+            {
+              "time": 0.0,
+              "value": 0.0,
+              "interpolation": "linear"
+            },
+            {
+              "time": 0.1,
+              "value": 0.9,
+              "interpolation": "linear"
+            },
+            {
+              "time": 0.72,
+              "value": 0.68,
+              "interpolation": "linear"
+            },
+            {
+              "time": 1.0,
+              "value": 0.0,
+              "interpolation": "linear"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "wreck_smolder_flames",
+      "renderer": "sprite",
+      "material": "flame_add",
+      "local_space": false,
+      "duration": 3.0,
+      "loop": true,
+      "max_particles": 8,
+      "sort_order": 1,
+      "atlas_columns": 2,
+      "atlas_rows": 2,
+      "atlas_frame": {
+        "pre_wrap": "clamp",
+        "post_wrap": "clamp",
+        "keys": [
+          {
+            "time": 0.0,
+            "value": 0.0,
+            "interpolation": "linear"
+          },
+          {
+            "time": 1.0,
+            "value": 3.0,
+            "interpolation": "linear"
+          }
+        ]
+      },
+      "emission_rate": 4.5,
+      "lifetime": {
+        "min": 0.45,
+        "max": 0.85
+      },
+      "width": {
+        "min": 0.65,
+        "max": 1.05
+      },
+      "height": {
+        "min": 0.85,
+        "max": 1.35
+      },
+      "shape": {
+        "type": "circle",
+        "size": [
+          0.6,
+          0.15,
+          0.6
+        ]
+      },
+      "start_speed": {
+        "min": 0.9,
+        "max": 2.1
+      },
+      "drag": 1.2,
+      "acceleration": [
+        0.0,
+        1.8,
+        0.0
+      ],
+      "color": [
+        1.0,
+        {
+          "pre_wrap": "clamp",
+          "post_wrap": "clamp",
+          "keys": [
+            {
+              "time": 0.0,
+              "value": 0.58,
+              "interpolation": "linear"
+            },
+            {
+              "time": 0.6,
+              "value": 0.28,
+              "interpolation": "linear"
+            },
+            {
+              "time": 1.0,
+              "value": 0.1,
+              "interpolation": "linear"
+            }
+          ]
+        },
+        0.05,
+        {
+          "pre_wrap": "clamp",
+          "post_wrap": "clamp",
+          "keys": [
+            {
+              "time": 0.0,
+              "value": 0.0,
+              "interpolation": "linear"
+            },
+            {
+              "time": 0.2,
+              "value": 0.78,
+              "interpolation": "linear"
+            },
+            {
+              "time": 1.0,
+              "value": 0.0,
+              "interpolation": "linear"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "wreck_drifting_embers",
+      "renderer": "sprite",
+      "material": "spark_add",
+      "local_space": false,
+      "duration": 3.0,
+      "loop": true,
+      "max_particles": 12,
+      "sort_order": 2,
+      "emission_rate": 4.0,
+      "lifetime": {
+        "min": 1.4,
+        "max": 2.6
+      },
+      "width": 0.12,
+      "height": 0.12,
+      "shape": {
+        "type": "circle",
+        "size": [
+          0.7,
+          0.2,
+          0.7
+        ]
+      },
+      "start_speed": {
+        "min": 1.4,
+        "max": 3.2
+      },
+      "drag": 0.6,
+      "acceleration": [
+        0.3,
+        1.5,
+        0.2
+      ],
+      "color": [
+        1.0,
+        0.52,
+        0.1,
+        {
+          "pre_wrap": "clamp",
+          "post_wrap": "clamp",
+          "keys": [
+            {
+              "time": 0.0,
+              "value": 0.95,
+              "interpolation": "linear"
+            },
+            {
+              "time": 0.7,
+              "value": 0.65,
+              "interpolation": "linear"
+            },
+            {
+              "time": 1.0,
+              "value": 0.0,
+              "interpolation": "linear"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

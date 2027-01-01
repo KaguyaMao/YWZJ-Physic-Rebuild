@@ -1,0 +1,144 @@
+{
+  "format_version": 1,
+  "render": {
+    "hdr": false,
+    "blend_color_space": "linear"
+  },
+  "materials": {
+    "dust_8f": {
+      "fragment_shader": "lumenfx:core/effect",
+      "textures": {
+        "Sampler0": "ywzj_physic_rebuild:textures/vfx/pixel_smoke_8f.png"
+      },
+      "blend": "alpha",
+      "depth_test": true,
+      "depth_write": false,
+      "cull": false,
+      "parameters": [1.0, 0.0, 0.0, 0.0],
+      "render": {
+        "hdr": false
+      }
+    },
+    "clod_4f": {
+      "fragment_shader": "lumenfx:core/effect",
+      "textures": {
+        "Sampler0": "ywzj_physic_rebuild:textures/vfx/pixel_dust_4f.png"
+      },
+      "blend": "alpha",
+      "depth_test": true,
+      "depth_write": false,
+      "cull": false,
+      "parameters": [1.0, 0.0, 0.0, 0.0],
+      "render": {
+        "hdr": false
+      }
+    }
+  },
+  "emitters": [
+    {
+      "name": "pivot_shear_dust_cloud",
+      "renderer": "sprite",
+      "material": "dust_8f",
+      "local_space": false,
+      "duration": 1.8,
+      "loop": false,
+      "max_particles": 5,
+      "sort_order": -1,
+      "atlas_columns": 8,
+      "atlas_rows": 1,
+      "atlas_frame": {
+        "pre_wrap": "clamp",
+        "post_wrap": "clamp",
+        "keys": [
+          { "time": 0.0, "value": 0.0, "interpolation": "linear" },
+          { "time": 1.0, "value": 7.0, "interpolation": "linear" }
+        ]
+      },
+      "bursts": [
+        { "time": 0.0, "min": 3, "max": 5, "cycles": 1, "interval": 0.0, "probability": 1.0 }
+      ],
+      "lifetime": { "min": 1.05, "max": 1.6 },
+      "width": { "min": 0.92, "max": 1.35 },
+      "height": { "min": 0.78, "max": 1.15 },
+      "shape": {
+        "type": "circle",
+        "size": [0.75, 0.18, 0.75]
+      },
+      "start_speed": { "min": 2.4, "max": 4.6 },
+      "drag": 2.8,
+      "acceleration": [0.0, 0.65, 0.0],
+      "size_over_life": {
+        "pre_wrap": "clamp",
+        "post_wrap": "clamp",
+        "keys": [
+          { "time": 0.0, "value": 0.65, "interpolation": "linear" },
+          { "time": 0.4, "value": 1.5, "interpolation": "linear" },
+          { "time": 1.0, "value": 2.25, "interpolation": "linear" }
+        ]
+      },
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        {
+          "pre_wrap": "clamp",
+          "post_wrap": "clamp",
+          "keys": [
+            { "time": 0.0, "value": 0.0, "interpolation": "linear" },
+            { "time": 0.12, "value": 0.78, "interpolation": "linear" },
+            { "time": 0.65, "value": 0.48, "interpolation": "linear" },
+            { "time": 1.0, "value": 0.0, "interpolation": "linear" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "pivot_shear_clods",
+      "renderer": "sprite",
+      "material": "clod_4f",
+      "local_space": false,
+      "duration": 0.75,
+      "loop": false,
+      "max_particles": 5,
+      "sort_order": 0,
+      "atlas_columns": 2,
+      "atlas_rows": 2,
+      "atlas_frame": {
+        "pre_wrap": "clamp",
+        "post_wrap": "clamp",
+        "keys": [
+          { "time": 0.0, "value": 0.0, "interpolation": "linear" },
+          { "time": 1.0, "value": 3.0, "interpolation": "linear" }
+        ]
+      },
+      "bursts": [
+        { "time": 0.0, "min": 3, "max": 5, "cycles": 1, "interval": 0.0, "probability": 1.0 }
+      ],
+      "lifetime": { "min": 0.35, "max": 0.65 },
+      "width": { "min": 0.14, "max": 0.22 },
+      "height": { "min": 0.14, "max": 0.22 },
+      "shape": {
+        "type": "cone",
+        "size": [0.45, 0.15, 0.45],
+        "angle": 42.0
+      },
+      "start_speed": { "min": 2.8, "max": 5.2 },
+      "drag": 1.0,
+      "acceleration": [0.0, -14.5, 0.0],
+      "color": [
+        0.9,
+        0.9,
+        0.9,
+        {
+          "pre_wrap": "clamp",
+          "post_wrap": "clamp",
+          "keys": [
+            { "time": 0.0, "value": 1.0, "interpolation": "linear" },
+            { "time": 0.75, "value": 0.9, "interpolation": "linear" },
+            { "time": 1.0, "value": 0.0, "interpolation": "linear" }
+          ]
+        }
+      ]
+    }
+  ]
+}

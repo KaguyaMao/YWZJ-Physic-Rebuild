@@ -1,0 +1,73 @@
+{
+  "format_version": 1,
+  "render": {
+    "hdr": false,
+    "blend_color_space": "linear"
+  },
+  "materials": {
+    "clod_4f": {
+      "fragment_shader": "lumenfx:core/effect",
+      "textures": {
+        "Sampler0": "ywzj_physic_rebuild:textures/vfx/pixel_dust_4f.png"
+      },
+      "blend": "alpha",
+      "depth_test": true,
+      "depth_write": false,
+      "cull": false,
+      "parameters": [1.0, 0.0, 0.0, 0.0],
+      "render": {
+        "hdr": false
+      }
+    }
+  },
+  "emitters": [
+    {
+      "name": "track_kickup_clods",
+      "renderer": "sprite",
+      "material": "clod_4f",
+      "local_space": false,
+      "duration": 0.9,
+      "loop": false,
+      "max_particles": 6,
+      "sort_order": 0,
+      "atlas_columns": 2,
+      "atlas_rows": 2,
+      "atlas_frame": {
+        "pre_wrap": "clamp",
+        "post_wrap": "clamp",
+        "keys": [
+          { "time": 0.0, "value": 0.0, "interpolation": "linear" },
+          { "time": 1.0, "value": 3.0, "interpolation": "linear" }
+        ]
+      },
+      "bursts": [
+        { "time": 0.0, "min": 3, "max": 5, "cycles": 1, "interval": 0.0, "probability": 1.0 }
+      ],
+      "lifetime": { "min": 0.42, "max": 0.78 },
+      "width": { "min": 0.14, "max": 0.24 },
+      "height": { "min": 0.14, "max": 0.24 },
+      "shape": {
+        "type": "cone",
+        "size": [0.32, 0.15, 0.32],
+        "angle": 26.0
+      },
+      "start_speed": { "min": 3.4, "max": 6.4 },
+      "drag": 0.85,
+      "acceleration": [0.0, -15.5, 0.0],
+      "color": [
+        0.92,
+        0.92,
+        0.92,
+        {
+          "pre_wrap": "clamp",
+          "post_wrap": "clamp",
+          "keys": [
+            { "time": 0.0, "value": 1.0, "interpolation": "linear" },
+            { "time": 0.78, "value": 0.92, "interpolation": "linear" },
+            { "time": 1.0, "value": 0.0, "interpolation": "linear" }
+          ]
+        }
+      ]
+    }
+  ]
+}

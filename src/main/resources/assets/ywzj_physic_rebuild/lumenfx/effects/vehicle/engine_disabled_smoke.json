@@ -1,0 +1,312 @@
+{
+  "format_version": 1,
+  "render": {
+    "hdr": false,
+    "blend_color_space": "linear"
+  },
+  "materials": {
+    "smoke_8f": {
+      "fragment_shader": "lumenfx:core/effect",
+      "textures": {
+        "Sampler0": "ywzj_physic_rebuild:textures/vfx/pixel_smoke_8f.png"
+      },
+      "blend": "alpha",
+      "depth_test": true,
+      "depth_write": false,
+      "cull": false,
+      "parameters": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "render": {
+        "hdr": false
+      }
+    },
+    "spark_add": {
+      "fragment_shader": "lumenfx:core/effect",
+      "textures": {
+        "Sampler0": "ywzj_physic_rebuild:textures/vfx/pixel_spark.png"
+      },
+      "blend": "additive",
+      "depth_test": true,
+      "depth_write": false,
+      "cull": false,
+      "parameters": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "render": {
+        "hdr": false
+      }
+    }
+  },
+  "emitters": [
+    {
+      "name": "engine_heavy_black_smoke",
+      "renderer": "sprite",
+      "material": "smoke_8f",
+      "local_space": false,
+      "duration": 4.0,
+      "loop": true,
+      "max_particles": 18,
+      "sort_order": -1,
+      "atlas_columns": 8,
+      "atlas_rows": 1,
+      "atlas_frame": {
+        "pre_wrap": "clamp",
+        "post_wrap": "clamp",
+        "keys": [
+          {
+            "time": 0.0,
+            "value": 0.0,
+            "interpolation": "linear"
+          },
+          {
+            "time": 1.0,
+            "value": 7.0,
+            "interpolation": "linear"
+          }
+        ]
+      },
+      "emission_rate": 6.5,
+      "lifetime": {
+        "min": 2.0,
+        "max": 3.1
+      },
+      "width": {
+        "min": 1.15,
+        "max": 1.55
+      },
+      "height": {
+        "min": 1.15,
+        "max": 1.55
+      },
+      "shape": {
+        "type": "box",
+        "size": [
+          0.95,
+          0.25,
+          0.95
+        ]
+      },
+      "start_speed": {
+        "min": 1.6,
+        "max": 2.9
+      },
+      "drag": 0.5,
+      "acceleration": [
+        0.18,
+        0.95,
+        0.12
+      ],
+      "size_over_life": {
+        "pre_wrap": "clamp",
+        "post_wrap": "clamp",
+        "keys": [
+          {
+            "time": 0.0,
+            "value": 0.7,
+            "interpolation": "linear"
+          },
+          {
+            "time": 0.4,
+            "value": 1.45,
+            "interpolation": "linear"
+          },
+          {
+            "time": 1.0,
+            "value": 2.15,
+            "interpolation": "linear"
+          }
+        ]
+      },
+      "color": [
+        {
+          "pre_wrap": "clamp",
+          "post_wrap": "clamp",
+          "keys": [
+            {
+              "time": 0.0,
+              "value": 0.24,
+              "interpolation": "linear"
+            },
+            {
+              "time": 0.45,
+              "value": 0.14,
+              "interpolation": "linear"
+            },
+            {
+              "time": 1.0,
+              "value": 0.3,
+              "interpolation": "linear"
+            }
+          ]
+        },
+        {
+          "pre_wrap": "clamp",
+          "post_wrap": "clamp",
+          "keys": [
+            {
+              "time": 0.0,
+              "value": 0.21,
+              "interpolation": "linear"
+            },
+            {
+              "time": 0.45,
+              "value": 0.13,
+              "interpolation": "linear"
+            },
+            {
+              "time": 1.0,
+              "value": 0.28,
+              "interpolation": "linear"
+            }
+          ]
+        },
+        {
+          "pre_wrap": "clamp",
+          "post_wrap": "clamp",
+          "keys": [
+            {
+              "time": 0.0,
+              "value": 0.19,
+              "interpolation": "linear"
+            },
+            {
+              "time": 0.45,
+              "value": 0.12,
+              "interpolation": "linear"
+            },
+            {
+              "time": 1.0,
+              "value": 0.27,
+              "interpolation": "linear"
+            }
+          ]
+        },
+        {
+          "pre_wrap": "clamp",
+          "post_wrap": "clamp",
+          "keys": [
+            {
+              "time": 0.0,
+              "value": 0.0,
+              "interpolation": "linear"
+            },
+            {
+              "time": 0.1,
+              "value": 0.86,
+              "interpolation": "linear"
+            },
+            {
+              "time": 0.68,
+              "value": 0.62,
+              "interpolation": "linear"
+            },
+            {
+              "time": 1.0,
+              "value": 0.0,
+              "interpolation": "linear"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "engine_exhaust_sparks",
+      "renderer": "sprite",
+      "material": "spark_add",
+      "local_space": false,
+      "duration": 1.8,
+      "loop": true,
+      "max_particles": 10,
+      "sort_order": 2,
+      "bursts": [
+        {
+          "time": 0.2,
+          "min": 5,
+          "max": 8,
+          "cycles": 2,
+          "interval": 0.85,
+          "probability": 1.0
+        }
+      ],
+      "lifetime": {
+        "min": 0.45,
+        "max": 0.85
+      },
+      "width": {
+        "min": 0.1,
+        "max": 0.18
+      },
+      "height": {
+        "min": 0.1,
+        "max": 0.18
+      },
+      "shape": {
+        "type": "cone",
+        "size": [
+          0.5,
+          0.2,
+          0.5
+        ],
+        "angle": 32.0
+      },
+      "start_speed": {
+        "min": 3.5,
+        "max": 7.0
+      },
+      "drag": 1.4,
+      "acceleration": [
+        0.0,
+        -9.5,
+        0.0
+      ],
+      "color": [
+        1.0,
+        {
+          "pre_wrap": "clamp",
+          "post_wrap": "clamp",
+          "keys": [
+            {
+              "time": 0.0,
+              "value": 0.72,
+              "interpolation": "linear"
+            },
+            {
+              "time": 1.0,
+              "value": 0.2,
+              "interpolation": "linear"
+            }
+          ]
+        },
+        0.06,
+        {
+          "pre_wrap": "clamp",
+          "post_wrap": "clamp",
+          "keys": [
+            {
+              "time": 0.0,
+              "value": 1.0,
+              "interpolation": "linear"
+            },
+            {
+              "time": 0.7,
+              "value": 0.7,
+              "interpolation": "linear"
+            },
+            {
+              "time": 1.0,
+              "value": 0.0,
+              "interpolation": "linear"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

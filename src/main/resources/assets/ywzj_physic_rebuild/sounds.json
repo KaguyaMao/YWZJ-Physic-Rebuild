@@ -1,0 +1,34 @@
+{
+  "impact.armor_penetration": {
+    "subtitle": "subtitles.ywzj_physic_rebuild.impact.armor_penetration",
+    "sounds": [
+      "ywzj_physic_rebuild:impact/armor_penetration_1",
+      "ywzj_physic_rebuild:impact/armor_penetration_2",
+      "ywzj_physic_rebuild:impact/armor_penetration_3"
+    ]
+  },
+  "impact.armor_ricochet": {
+    "subtitle": "subtitles.ywzj_physic_rebuild.impact.armor_ricochet",
+    "sounds": [
+      "ywzj_physic_rebuild:impact/armor_ricochet_1",
+      "ywzj_physic_rebuild:impact/armor_ricochet_2",
+      "ywzj_physic_rebuild:impact/armor_ricochet_3"
+    ]
+  },
+  "impact.armor_nonpen": {
+    "subtitle": "subtitles.ywzj_physic_rebuild.impact.armor_nonpen",
+    "sounds": [
+      "ywzj_physic_rebuild:impact/armor_nonpen_1",
+      "ywzj_physic_rebuild:impact/armor_nonpen_2",
+      "ywzj_physic_rebuild:impact/armor_nonpen_3"
+    ]
+  },
+  "impact.armor_era_blast": {
+    "subtitle": "subtitles.ywzj_physic_rebuild.impact.armor_era_blast",
+    "sounds": [
+      "ywzj_physic_rebuild:impact/armor_era_blast_1",
+      "ywzj_physic_rebuild:impact/armor_era_blast_2",
+      "ywzj_physic_rebuild:impact/armor_era_blast_3"
+    ]
+  }
+}

@@ -1,0 +1,138 @@
+{
+  "format_version": 1,
+  "render": {
+    "hdr": false,
+    "blend_color_space": "linear"
+  },
+  "materials": {
+    "water_4f": {
+      "fragment_shader": "lumenfx:core/effect",
+      "textures": {
+        "Sampler0": "ywzj_physic_rebuild:textures/vfx/pixel_water_4f.png"
+      },
+      "blend": "alpha",
+      "depth_test": true,
+      "depth_write": false,
+      "cull": false,
+      "parameters": [1.0, 0.0, 0.0, 0.0],
+      "render": {
+        "hdr": false
+      }
+    }
+  },
+  "emitters": [
+    {
+      "name": "water_spray_plume",
+      "renderer": "sprite",
+      "material": "water_4f",
+      "local_space": false,
+      "duration": 0.9,
+      "loop": false,
+      "max_particles": 6,
+      "sort_order": 0,
+      "atlas_columns": 4,
+      "atlas_rows": 1,
+      "atlas_frame": {
+        "pre_wrap": "clamp",
+        "post_wrap": "clamp",
+        "keys": [
+          { "time": 0.0, "value": 0.0, "interpolation": "linear" },
+          { "time": 1.0, "value": 3.0, "interpolation": "linear" }
+        ]
+      },
+      "bursts": [
+        { "time": 0.0, "min": 4, "max": 6, "cycles": 1, "interval": 0.0, "probability": 1.0 }
+      ],
+      "lifetime": { "min": 0.45, "max": 0.82 },
+      "width": { "min": 0.55, "max": 0.92 },
+      "height": { "min": 0.55, "max": 0.92 },
+      "shape": {
+        "type": "cone",
+        "size": [0.42, 0.16, 0.42],
+        "angle": 38.0
+      },
+      "start_speed": { "min": 3.0, "max": 5.8 },
+      "drag": 1.35,
+      "acceleration": [0.0, -11.5, 0.0],
+      "size_over_life": {
+        "pre_wrap": "clamp",
+        "post_wrap": "clamp",
+        "keys": [
+          { "time": 0.0, "value": 0.65, "interpolation": "linear" },
+          { "time": 0.55, "value": 1.35, "interpolation": "linear" },
+          { "time": 1.0, "value": 1.75, "interpolation": "linear" }
+        ]
+      },
+      "color": [
+        0.94,
+        0.98,
+        1.0,
+        {
+          "pre_wrap": "clamp",
+          "post_wrap": "clamp",
+          "keys": [
+            { "time": 0.0, "value": 0.0, "interpolation": "linear" },
+            { "time": 0.12, "value": 0.88, "interpolation": "linear" },
+            { "time": 0.72, "value": 0.52, "interpolation": "linear" },
+            { "time": 1.0, "value": 0.0, "interpolation": "linear" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "water_surface_foam",
+      "renderer": "sprite",
+      "material": "water_4f",
+      "local_space": false,
+      "duration": 1.2,
+      "loop": false,
+      "max_particles": 3,
+      "sort_order": -1,
+      "atlas_columns": 4,
+      "atlas_rows": 1,
+      "atlas_frame": {
+        "pre_wrap": "clamp",
+        "post_wrap": "clamp",
+        "keys": [
+          { "time": 0.0, "value": 1.0, "interpolation": "linear" },
+          { "time": 1.0, "value": 3.0, "interpolation": "linear" }
+        ]
+      },
+      "bursts": [
+        { "time": 0.0, "min": 2, "max": 3, "cycles": 1, "interval": 0.0, "probability": 1.0 }
+      ],
+      "lifetime": { "min": 0.65, "max": 1.05 },
+      "width": { "min": 0.95, "max": 1.45 },
+      "height": { "min": 0.45, "max": 0.68 },
+      "shape": {
+        "type": "circle",
+        "size": [0.65, 0.05, 0.65]
+      },
+      "start_speed": { "min": 1.4, "max": 2.6 },
+      "drag": 2.6,
+      "acceleration": [0.0, 0.05, 0.0],
+      "size_over_life": {
+        "pre_wrap": "clamp",
+        "post_wrap": "clamp",
+        "keys": [
+          { "time": 0.0, "value": 0.8, "interpolation": "linear" },
+          { "time": 1.0, "value": 1.9, "interpolation": "linear" }
+        ]
+      },
+      "color": [
+        0.92,
+        0.97,
+        1.0,
+        {
+          "pre_wrap": "clamp",
+          "post_wrap": "clamp",
+          "keys": [
+            { "time": 0.0, "value": 0.0, "interpolation": "linear" },
+            { "time": 0.18, "value": 0.68, "interpolation": "linear" },
+            { "time": 1.0, "value": 0.0, "interpolation": "linear" }
+          ]
+        }
+      ]
+    }
+  ]
+}

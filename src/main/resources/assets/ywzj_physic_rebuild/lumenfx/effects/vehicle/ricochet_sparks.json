@@ -1,0 +1,237 @@
+{
+  "format_version": 1,
+  "render": {
+    "hdr": false,
+    "blend_color_space": "linear"
+  },
+  "materials": {
+    "flash_4f_add": {
+      "fragment_shader": "lumenfx:core/effect",
+      "textures": {
+        "Sampler0": "ywzj_physic_rebuild:textures/vfx/pixel_impact_flash_4f.png"
+      },
+      "blend": "additive",
+      "depth_test": true,
+      "depth_write": false,
+      "cull": false,
+      "parameters": [1.0, 0.0, 0.0, 0.0],
+      "render": { "hdr": false }
+    },
+    "streak_ribbon_add": {
+      "fragment_shader": "lumenfx:core/effect",
+      "textures": {
+        "Sampler0": "ywzj_physic_rebuild:textures/vfx/pixel_ricochet_streak.png"
+      },
+      "blend": "additive",
+      "depth_test": true,
+      "depth_write": false,
+      "cull": false,
+      "parameters": [1.0, 0.0, 0.0, 0.0],
+      "render": { "hdr": false }
+    },
+    "spark_add": {
+      "fragment_shader": "lumenfx:core/effect",
+      "textures": {
+        "Sampler0": "ywzj_physic_rebuild:textures/vfx/pixel_impact_spark.png"
+      },
+      "blend": "additive",
+      "depth_test": true,
+      "depth_write": false,
+      "cull": false,
+      "parameters": [1.0, 0.0, 0.0, 0.0],
+      "render": { "hdr": false }
+    }
+  },
+  "emitters": [
+    {
+      "name": "ricochet_graze_arc_flash",
+      "renderer": "sprite",
+      "material": "flash_4f_add",
+      "local_space": false,
+      "duration": 0.12,
+      "loop": false,
+      "max_particles": 1,
+      "sort_order": 5,
+      "atlas_columns": 4,
+      "atlas_rows": 1,
+      "atlas_frame": {
+        "pre_wrap": "clamp",
+        "post_wrap": "clamp",
+        "keys": [
+          { "time": 0.0, "value": 0.0, "interpolation": "linear" },
+          { "time": 1.0, "value": 2.0, "interpolation": "linear" }
+        ]
+      },
+      "bursts": [
+        { "time": 0.0, "min": 1, "max": 1, "cycles": 1, "interval": 0.0, "probability": 1.0 }
+      ],
+      "lifetime": 0.095,
+      "width": 1.85,
+      "height": 1.85,
+      "color": [
+        0.90,
+        0.97,
+        1.0,
+        {
+          "pre_wrap": "clamp",
+          "post_wrap": "clamp",
+          "keys": [
+            { "time": 0.0, "value": 1.0, "interpolation": "linear" },
+            { "time": 0.45, "value": 0.90, "interpolation": "linear" },
+            { "time": 1.0, "value": 0.0, "interpolation": "linear" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "ricochet_deflect_tracer_ribbon",
+      "renderer": "ribbon",
+      "material": "streak_ribbon_add",
+      "local_space": false,
+      "duration": 0.14,
+      "loop": false,
+      "max_particles": 24,
+      "rate": 160.0,
+      "sort_order": 4,
+      "uv_mode": "stretch",
+      "attach_head": false,
+      "lifetime": 0.26,
+      "width": 0.30,
+      "shape": { "type": "cone", "size": [0.04, 0.04, 0.04], "angle": 2.0 },
+      "start_speed": 46.0,
+      "drag": 0.45,
+      "acceleration": [0.0, -11.5, 0.0],
+      "size_over_life": {
+        "pre_wrap": "clamp",
+        "post_wrap": "clamp",
+        "keys": [
+          { "time": 0.0, "value": 1.05, "interpolation": "linear" },
+          { "time": 0.50, "value": 0.72, "interpolation": "linear" },
+          { "time": 1.0, "value": 0.12, "interpolation": "linear" }
+        ]
+      },
+      "color": [
+        {
+          "pre_wrap": "clamp",
+          "post_wrap": "clamp",
+          "keys": [
+            { "time": 0.0, "value": 0.96, "interpolation": "linear" },
+            { "time": 0.55, "value": 1.0, "interpolation": "linear" },
+            { "time": 1.0, "value": 1.0, "interpolation": "linear" }
+          ]
+        },
+        {
+          "pre_wrap": "clamp",
+          "post_wrap": "clamp",
+          "keys": [
+            { "time": 0.0, "value": 0.99, "interpolation": "linear" },
+            { "time": 0.55, "value": 0.92, "interpolation": "linear" },
+            { "time": 1.0, "value": 0.68, "interpolation": "linear" }
+          ]
+        },
+        {
+          "pre_wrap": "clamp",
+          "post_wrap": "clamp",
+          "keys": [
+            { "time": 0.0, "value": 1.0, "interpolation": "linear" },
+            { "time": 0.55, "value": 0.58, "interpolation": "linear" },
+            { "time": 1.0, "value": 0.18, "interpolation": "linear" }
+          ]
+        },
+        {
+          "pre_wrap": "clamp",
+          "post_wrap": "clamp",
+          "keys": [
+            { "time": 0.0, "value": 1.0, "interpolation": "linear" },
+            { "time": 0.65, "value": 0.85, "interpolation": "linear" },
+            { "time": 1.0, "value": 0.0, "interpolation": "linear" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "ricochet_tangent_stream",
+      "renderer": "sprite",
+      "material": "spark_add",
+      "local_space": false,
+      "duration": 1.10,
+      "loop": false,
+      "max_particles": 40,
+      "sort_order": 3,
+      "bursts": [
+        { "time": 0.0, "min": 32, "max": 40, "cycles": 1, "interval": 0.0, "probability": 1.0 }
+      ],
+      "lifetime": { "min": 0.45, "max": 1.02 },
+      "width": { "min": 0.14, "max": 0.24 },
+      "height": { "min": 0.26, "max": 0.46 },
+      "shape": { "type": "cone", "size": [0.10, 0.10, 0.10], "angle": 9.0 },
+      "start_speed": { "min": 26.0, "max": 48.0 },
+      "drag": 0.62,
+      "acceleration": [0.0, -13.0, 0.0],
+      "color": [
+        1.0,
+        {
+          "pre_wrap": "clamp",
+          "post_wrap": "clamp",
+          "keys": [
+            { "time": 0.0, "value": 0.99, "interpolation": "linear" },
+            { "time": 0.45, "value": 0.90, "interpolation": "linear" },
+            { "time": 1.0, "value": 0.62, "interpolation": "linear" }
+          ]
+        },
+        {
+          "pre_wrap": "clamp",
+          "post_wrap": "clamp",
+          "keys": [
+            { "time": 0.0, "value": 0.96, "interpolation": "linear" },
+            { "time": 0.40, "value": 0.62, "interpolation": "linear" },
+            { "time": 1.0, "value": 0.18, "interpolation": "linear" }
+          ]
+        },
+        {
+          "pre_wrap": "clamp",
+          "post_wrap": "clamp",
+          "keys": [
+            { "time": 0.0, "value": 1.0, "interpolation": "linear" },
+            { "time": 0.78, "value": 0.88, "interpolation": "linear" },
+            { "time": 1.0, "value": 0.0, "interpolation": "linear" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "ricochet_scrape_chips",
+      "renderer": "sprite",
+      "material": "spark_add",
+      "local_space": false,
+      "duration": 0.60,
+      "loop": false,
+      "max_particles": 18,
+      "sort_order": 3,
+      "bursts": [
+        { "time": 0.01, "min": 14, "max": 18, "cycles": 1, "interval": 0.0, "probability": 1.0 }
+      ],
+      "lifetime": { "min": 0.22, "max": 0.54 },
+      "width": { "min": 0.12, "max": 0.20 },
+      "height": { "min": 0.16, "max": 0.28 },
+      "shape": { "type": "cone", "size": [0.16, 0.16, 0.16], "angle": 24.0 },
+      "start_speed": { "min": 12.0, "max": 24.0 },
+      "drag": 1.65,
+      "acceleration": [0.0, -16.0, 0.0],
+      "color": [
+        0.96,
+        0.95,
+        0.82,
+        {
+          "pre_wrap": "clamp",
+          "post_wrap": "clamp",
+          "keys": [
+            { "time": 0.0, "value": 1.0, "interpolation": "linear" },
+            { "time": 0.75, "value": 0.80, "interpolation": "linear" },
+            { "time": 1.0, "value": 0.0, "interpolation": "linear" }
+          ]
+        }
+      ]
+    }
+  ]
+}
